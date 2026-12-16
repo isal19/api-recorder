@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>WAPI Endpoint Recorder</title>
+        <link rel="stylesheet" href="popup.css" />
+    </head>
+    <body>
+        <header class="header">
+            <div class="title-row">
+                <div class="brand">
+                    <span class="dot" id="statusDot"></span>
+                    <h1>WAPI Endpoint Recorder</h1>
+                </div>
+                <span class="status-pill idle" id="statusPill">IDLE</span>
+            </div>
+            <div class="stats">
+                <span>Steps: <strong id="stepCount">0</strong></span>
+                <span>Requests: <strong id="reqCount">0</strong></span>
+            </div>
+        </header>
+
+        <section class="controls">
+            <button id="btnToggle" class="btn btn-primary">Start Recording</button>
+            <button id="btnClear" class="btn btn-secondary">Clear</button>
+        </section>
+
+        <section class="card">
+            <div class="field-header">
+                <label for="filterInput">Filter Base URL / Host</label>
+                <div class="chips">
+                    <button type="button" class="chip" data-preset="stg">Stg</button>
+                    <button type="button" class="chip" data-preset="prod">Prod</button>
+                    <button type="button" class="chip" data-preset="all">All</button>
+                </div>
+            </div>
+            <textarea
+                id="filterInput"
+                rows="2"
+                placeholder="https://beta.wapi.ruparupastg.my.id/, https://beta.payment.ruparupastg.my.id/"
+            ></textarea>
+
+            <div class="field-header mt-8">
+                <label for="excludeInput">Exclude (opsional, pisah koma)</label>
+                <button type="button" class="chip" id="chipNoFlags">Skip /feature-flags/</button>
+            </div>
+            <input
+                type="text"
+                id="excludeInput"
+                placeholder="contoh: /feature-flags/, /vue/track"
+            />
+
+            <div class="checkbox-grid">
+                <label><input type="checkbox" id="chkMask" checked /> Mask tokens</label>
+                <label><input type="checkbox" id="chkBody" /> Include body</label>
+                <label><input type="checkbox" id="chkOptions" /> Include OPTIONS</label>
+                <label><input type="checkbox" id="chkAllTabs" /> All tabs</label>
+            </div>
+        </section>
+
+        <section class="manual-row">
+            <input
+                type="text"
+                id="manualStepInput"
+                placeholder="Tambah marker step manual (misal: Pilih Pengiriman)..."
+            />
+            <button id="btnAddStep" class="btn btn-secondary btn-sm">+ Step</button>
+        </section>
+
+        <section class="preview-box">
+            <div class="preview-header">
+                <span>Captured Preview</span>
+                <span class="hint" id="previewHint">Belum ada data</span>
+            </div>
+            <div id="previewList" class="preview-list">
+                <div class="empty">
+                    Klik <strong>Start Recording</strong> lalu klik tombol-tombol di halaman web.
+                </div>
+            </div>
+        </section>
+
+        <footer class="export-bar">
+            <button id="btnExportCsv" class="btn btn-export" disabled>Export CSV</button>
+            <button id="btnExportXlsx" class="btn btn-export btn-excel" disabled>
+                Export Excel (.xlsx)
+            </button>
+        </footer>
+
+        <div id="toast" class="toast hidden"></div>
+
+        <script type="module" src="popup.js"></script>
+    </body>
+</html>
